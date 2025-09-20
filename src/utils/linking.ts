@@ -1,5 +1,6 @@
 import * as Linking from 'expo-linking';
-import { Platform } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
+import { Platform, Alert } from 'react-native';
 
 /**
  * Deep linking utilities for generating and handling deep links
@@ -87,20 +88,45 @@ export const shareProductLink = async (productId: string, productName: string): 
   
   try {
     if (Platform.OS === 'web') {
-      // For web, copy to clipboard
+      // For web, try Web Share API first, then fallback to clipboard
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Share ${productName}`,
+            text: shareText,
+            url: link,
+          });
+          return;
+        } catch (error) {
+          console.warn('Web Share API failed, falling back to clipboard:', error);
+        }
+      }
+      
+      // Fallback to clipboard
       await navigator.clipboard.writeText(shareText);
-      // You could also show a toast notification here
       console.log('Product link copied to clipboard');
     } else {
-      // For native, use the built-in share functionality
-      const { share } = await import('react-native');
-      await share({
-        message: shareText,
-        url: link,
-      });
+      // For native platforms, try Web Share API if available, otherwise use clipboard
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Share ${productName}`,
+            text: shareText,
+            url: link,
+          });
+          return;
+        } catch (error) {
+          console.warn('Web Share API failed, falling back to clipboard:', error);
+        }
+      }
+      
+      // Fallback to clipboard using expo-clipboard
+      await Clipboard.setStringAsync(shareText);
+      Alert.alert('Link Copied', 'Product link has been copied to your clipboard!');
     }
   } catch (error) {
     console.error('Error sharing product link:', error);
+    throw error; // Re-throw to allow proper error handling in the component
   }
 };
 
@@ -112,9 +138,21 @@ export const shareProductLink = async (productId: string, productName: string): 
 export const parseDeepLink = (url: string): { screen?: string; params?: Record<string, string> } => {
   try {
     const parsed = Linking.parse(url);
+    const params: Record<string, string> = {};
+    
+    if (parsed.queryParams) {
+      Object.entries(parsed.queryParams).forEach(([key, value]) => {
+        if (typeof value === 'string') {
+          params[key] = value;
+        } else if (Array.isArray(value) && value.length > 0) {
+          params[key] = value[0];
+        }
+      });
+    }
+    
     return {
-      screen: parsed.path,
-      params: parsed.queryParams,
+      screen: parsed.path || undefined,
+      params: Object.keys(params).length > 0 ? params : undefined,
     };
   } catch (error) {
     console.error('Error parsing deep link:', error);

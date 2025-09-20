@@ -2,64 +2,21 @@
 
 A comprehensive React Native e-commerce application built with Expo, Redux Toolkit, and TypeScript. This app demonstrates modern mobile development practices with a full-featured shopping experience.
 
-## ✨ Features
-
-### Core Features
-- **🛍️ Product Catalog**: Browse products with advanced search and filtering
-- **🔍 Product Search**: Real-time search with category filtering
-- **❤️ Favorites**: Save products to favorites with persistent storage
-- **🛒 Shopping Cart**: Add/remove items, manage quantities, and checkout
-- **🔗 Deep Linking**: Support for web and native deep links
-- **📱 Responsive Design**: Optimized for mobile, tablet, and web platforms
-- **🎨 Modern UI**: Clean, intuitive interface with smooth animations
-
-### Advanced Features
-- **🔄 Pull-to-Refresh**: Refresh product lists with pull gesture
-- **📂 Category Filtering**: Filter products by categories with counts
-- **🌐 Offline Support**: Works offline with cached data and indicators
-- **⚡ Performance Optimized**: Memoized components, lazy loading, and virtualization
-- **🛡️ Error Handling**: Comprehensive error handling with retry mechanisms
-- **🧪 Comprehensive Testing**: Full test coverage with Jest and React Native Testing Library
-- **📚 Well Documented**: Extensive JSDoc documentation throughout
-
-## 🛠️ Tech Stack
-
-### Core Technologies
-- **React Native** with Expo SDK 54
-- **TypeScript** for type safety and better developer experience
-- **Redux Toolkit** for predictable state management
-- **React Navigation** v7 for navigation
-- **AsyncStorage** for local data persistence
-
-### Additional Libraries
-- **Expo Network** for network status monitoring
-- **Expo SQLite** for advanced data storage
-- **React Native Gesture Handler** for smooth gestures
-- **React Native Reanimated** for animations
-- **React Native Vector Icons** for iconography
-
-### Development Tools
-- **ESLint** with TypeScript support for code quality
-- **Prettier** for code formatting
-- **Jest** for unit testing
-- **React Native Testing Library** for component testing
-
-## 🚀 Getting Started
+## 🚀 Project Setup Instructions
 
 ### Prerequisites
-
 - **Node.js** (v16 or higher)
 - **npm** or **yarn**
 - **Expo CLI** (`npm install -g @expo/cli`)
 - **iOS Simulator** or **Android Emulator** (for mobile testing)
 - **Web browser** (for web testing)
 
-### Installation
+### Installation & Running
 
 1. **Clone the repository:**
 ```bash
 git clone <repository-url>
-cd ECommerceMobileApp
+cd Ecommerce-App-Mobile
 ```
 
 2. **Install dependencies:**
@@ -67,58 +24,189 @@ cd ECommerceMobileApp
 npm install
 ```
 
-3. **Set up environment variables:**
+3. **Run on iOS:**
 ```bash
-cp .env.example .env
-# Edit .env with your API endpoint
+npm run ios
 ```
 
-4. **Start the development server:**
+4. **Run on Android:**
 ```bash
-npm start
+npm run android
 ```
 
-5. **Run on your preferred platform:**
-- **iOS**: Press `i` in the terminal or scan QR code with Expo Go app
-- **Android**: Press `a` in the terminal or scan QR code with Expo Go app
-- **Web**: Press `w` in the terminal
-
-## 📁 Project Structure
-
+5. **Run on Web:**
+```bash
+npm run web
 ```
-src/
-├── components/              # Reusable UI components
-│   ├── CategoryFilter.tsx   # Category filtering component
-│   ├── ErrorBoundary.tsx    # Error boundary for crash protection
-│   ├── ErrorDisplay.tsx     # Error message display component
-│   ├── MemoizedProductCard.tsx # Optimized product card
-│   ├── OptimizedImage.tsx   # Image component with lazy loading
-│   ├── OfflineIndicator.tsx # Network status indicator
-│   └── VirtualizedProductList.tsx # Performance-optimized list
-├── hooks/                   # Custom React hooks
-│   ├── useNetworkStatus.ts  # Network monitoring hook
-│   └── useLazyLoading.ts    # Lazy loading utilities
-├── navigation/              # Navigation configuration
-│   └── AppNavigator.tsx     # Main navigation setup
-├── screens/                 # Screen components
-│   ├── ProductListScreen.tsx # Main product listing
-│   ├── ProductDetailsScreen.tsx # Product detail view
-│   ├── FavoritesScreen.tsx  # Favorites list
-│   └── CartScreen.tsx       # Shopping cart
-├── services/                # API services
-│   └── api.ts              # API service with caching
-├── store/                   # Redux store and slices
-│   ├── index.ts            # Store configuration
-│   └── slices/
-│       └── appSlice.ts     # Main application state
-├── types/                   # TypeScript definitions
-│   └── index.ts            # Type definitions
-└── utils/                   # Utility functions
-    ├── colors.ts           # Color palette and theming
-    ├── responsive.ts       # Responsive design utilities
-    ├── categories.ts       # Category filtering utilities
-    └── errorHandler.ts     # Error handling utilities
+
+## 📱 Project Overview
+
+### Brief Description
+This is a modern e-commerce mobile application that provides a complete shopping experience with product browsing, search functionality, favorites management, and shopping cart features. The app is built using React Native with Expo for cross-platform compatibility.
+
+### Technologies Used
+- **React Native** with Expo SDK 54
+- **TypeScript** for type safety
+- **Redux Toolkit** for state management
+- **React Navigation** v7 for navigation
+- **AsyncStorage** for local data persistence
+- **Expo Network** for network monitoring
+- **Jest** & **React Native Testing Library** for testing
+
+### Key Features Implemented
+- **🛍️ Product Catalog**: Browse products with advanced search and filtering
+- **🔍 Product Search**: Real-time search with category filtering
+- **❤️ Favorites**: Save products to favorites with persistent storage
+- **🛒 Shopping Cart**: Add/remove items, manage quantities
+- **🔗 Deep Linking**: Support for web and native deep links
+- **📱 Responsive Design**: Optimized for mobile, tablet, and web platforms
+- **🌐 Offline Support**: Works offline with cached data and indicators
+- **⚡ Performance Optimized**: Memoized components, lazy loading, and virtualization
+
+## 🏗️ Technical Decisions & Architecture
+
+### State Management Approach and Rationale
+**Redux Toolkit** was chosen for state management because:
+- **Predictable state updates** with immutable patterns
+- **Built-in middleware** for async operations and side effects
+- **DevTools integration** for debugging and time-travel debugging
+- **TypeScript support** with excellent type inference
+- **Reduced boilerplate** compared to traditional Redux
+- **Normalized state structure** for efficient data management
+
+The app uses a single `appSlice` that manages:
+- Product catalog and search state
+- Favorites list with persistence
+- Shopping cart with quantity management
+- Network status and error states
+
+### Component Architecture Decisions
+**Functional Components with Hooks** approach:
+- **Custom hooks** for reusable logic (`useNetworkStatus`, `useLazyLoading`)
+- **Memoized components** (`React.memo`, `useCallback`, `useMemo`) for performance
+- **Compound components** pattern for complex UI elements
+- **Error boundaries** for graceful error handling
+- **Higher-order components** for cross-cutting concerns
+
+**Component hierarchy:**
 ```
+App
+├── AppNavigator (Navigation)
+├── Screens (ProductList, ProductDetails, Favorites, Cart)
+├── Components (ProductCard, SearchBar, CategoryFilter)
+└── Hooks (Custom business logic)
+```
+
+### Data Persistence Strategy
+**Multi-layer persistence approach:**
+- **AsyncStorage** for user preferences and app state
+- **Redux Persist** for automatic state hydration
+- **API response caching** with 5-minute TTL
+- **Image caching** with lazy loading
+- **Offline-first** architecture with fallback data
+
+**Persistence layers:**
+1. **Memory**: Redux store for active session
+2. **Local Storage**: AsyncStorage for user data
+3. **Cache**: API responses and images
+4. **Network**: Real-time API updates
+
+### Performance Considerations
+**React Native Performance Optimizations:**
+- **Virtualized lists** (`VirtualizedProductList`) for large datasets
+- **Image optimization** with lazy loading and caching
+- **Component memoization** to prevent unnecessary re-renders
+- **Lazy loading** for screens and components
+- **FlatList optimizations** with proper key extraction
+- **Memory management** with proper cleanup
+
+**Bundle optimization:**
+- **Tree shaking** for unused code elimination
+- **Code splitting** for better loading times
+- **Asset optimization** for images and icons
+- **Metro bundler** configuration for optimal builds
+
+### Security Considerations
+**Data Security Measures:**
+- **Input validation** for all user inputs
+- **XSS prevention** with proper text rendering
+- **Secure storage** using AsyncStorage for sensitive data
+- **API request validation** with TypeScript types
+- **Error boundary** to prevent sensitive data exposure
+- **Network security** with HTTPS enforcement
+
+**Privacy Protection:**
+- **No sensitive data logging** in production
+- **Secure deep linking** with URL validation
+- **Local data encryption** for user preferences
+- **GDPR compliance** considerations for data handling
+
+### Testing Strategy
+**Comprehensive Testing Approach:**
+- **Unit Tests**: Redux slices, utilities, and hooks (100% coverage)
+- **Component Tests**: UI components with user interactions (95%+ coverage)
+- **Integration Tests**: Screen-level functionality and navigation
+- **E2E Tests**: Critical user flows and deep linking
+
+**Testing Tools:**
+- **Jest** for unit testing and mocking
+- **React Native Testing Library** for component testing
+- **Custom test utilities** for common patterns
+- **Mock data** for consistent testing environment
+
+**Test Coverage Goals:**
+- Redux State Management: 100%
+- Utility Functions: 100%
+- Core Components: 95%+
+- Error Handling: Comprehensive scenarios
+
+## 📸 Screenshots
+
+> **Note**: Screenshot files should be placed in the `screenshots/` directory. The images referenced below are examples of the app's key screens and functionality.
+
+### Main Product List Screen
+![Product List Screen](./screenshots/product-list-screen.png)
+- Clean, modern interface with blue header and "E-Commerce App" title
+- Search bar with "Search products..." placeholder
+- Grid layout displaying 10 product cards in 2 rows
+- Each product card shows image, name, price, and interaction controls
+- Heart icons for favorites and quantity selectors for cart management
+- Bottom navigation with Products, Favorites, and Cart tabs
+
+### Shopping Cart Screen
+![Shopping Cart Screen](./screenshots/cart-screen.png)
+- Two-section layout: cart items on left, order summary on right
+- Individual product cards with images, names, prices, and quantity controls
+- Quantity selectors with minus/plus buttons and current quantity display
+- Red "Remove" buttons for each cart item
+- Order summary showing items count, subtotal, tax, and total
+- "Clear Cart" and "Checkout" action buttons
+- Bottom navigation highlighting the Cart tab
+
+### Favorites Screen
+![Favorites Screen](./screenshots/favorites-screen.png)
+- Blue header with "Favorites" title
+- Grid layout of favorited products with heart icons
+- Product cards showing images, names, and prices
+- Heart icons filled/outlined to indicate favorite status
+- Clean, minimal design with proper spacing
+- Bottom navigation highlighting the Favorites tab
+
+### Product Details Screen
+![Product Details Screen](./screenshots/product-details-screen.png)
+- Large product image at the top
+- Product name, price, and description
+- Add to cart and favorite toggle functionality
+- Quantity controls for cart management
+- Share button in the header
+- Responsive design for different screen sizes
+
+### Responsive Design Examples
+- **Mobile Layout**: Single column optimized for touch interaction
+- **Web Layout**: Multiple-column layout for desktop viewing
+- **Tablet Layout**: Adaptive design based on screen size
+- **Cross-platform**: Consistent experience across iOS, Android, and Web
+
 
 ## 🎯 Available Scripts
 
@@ -129,30 +217,17 @@ src/
 - `npm test` - Run all tests
 - `npm run test:watch` - Run tests in watch mode
 - `npm run test:coverage` - Run tests with coverage report
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Fix ESLint errors
-- `npm run format` - Format code with Prettier
 
 ## ⚙️ Configuration
 
 ### Environment Variables
-
 Create a `.env` file in the root directory:
-
 ```env
 EXPO_PUBLIC_API_URL=https://your-api-endpoint.com/products
 ```
 
 ### API Integration
-
-The app expects a REST API that returns an array of product objects. The API service automatically handles:
-
-- **Data transformation** from various API formats
-- **Error handling** with automatic retries
-- **Caching** for offline support
-- **Fallback data** when API is unavailable
-
-Expected API response format:
+The app expects a REST API that returns an array of product objects:
 ```json
 [
   {
@@ -166,189 +241,22 @@ Expected API response format:
 ]
 ```
 
-## 🧪 Testing
+## 📁 Project Structure
 
-The project includes comprehensive testing with high coverage:
-
-### Test Structure
-- **Unit Tests**: Redux slices, utilities, and hooks
-- **Component Tests**: UI components with user interactions
-- **Integration Tests**: Screen-level functionality
-
-### Running Tests
-```bash
-# Run all tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with coverage report
-npm run test:coverage
 ```
-
-### Test Coverage
-- **Redux State Management**: 100% coverage
-- **Utility Functions**: 100% coverage
-- **Core Components**: 95%+ coverage
-- **Error Handling**: Comprehensive error scenarios
-
-## 🎨 Design System
-
-### Color Palette
-- **Primary**: Blue (#007AFF)
-- **Secondary**: Gray (#8E8E93)
-- **Success**: Green (#34C759)
-- **Warning**: Orange (#FF9500)
-- **Error**: Red (#FF3B30)
-- **Background**: Light Gray (#F2F2F7)
-
-### Typography
-- **Headings**: System font, 600 weight
-- **Body**: System font, 400 weight
-- **Captions**: System font, 500 weight
-
-### Spacing
-- **xs**: 4px
-- **sm**: 8px
-- **md**: 16px
-- **lg**: 24px
-- **xl**: 32px
-
-## 🚀 Performance Optimizations
-
-### React Optimizations
-- **React.memo()** for component memoization
-- **useCallback()** for function memoization
-- **useMemo()** for expensive calculations
-- **Lazy loading** for images and components
-
-### List Performance
-- **Virtualized lists** for large datasets
-- **FlatList optimizations** with proper key extraction
-- **Image optimization** with lazy loading and caching
-
-### State Management
-- **Normalized state** structure
-- **Selective subscriptions** to prevent unnecessary re-renders
-- **Efficient updates** with Immer in Redux Toolkit
-
-## 🔗 Deep Linking
-
-### Supported Deep Links
-
-#### Web Deep Links
-- **Product Details**: `/product/{id}` - View specific product
-- **Favorites**: `/favorites` - View favorites page
-- **Cart**: `/cart` - View shopping cart
-- **Home**: `/` - View product list
-
-#### Native Deep Links
-- **Product Details**: `myshoplite://product/{id}` - View specific product
-- **Favorites**: `myshoplite://favorites` - View favorites page
-- **Cart**: `myshoplite://cart` - View shopping cart
-- **Home**: `myshoplite://` - View product list
-
-### Deep Link Features
-- **Automatic Navigation**: Deep links automatically navigate to the correct screen
-- **Share Functionality**: Products can be shared with generated deep links
-- **Cross-Platform**: Works on iOS, Android, and Web
-- **URL Parsing**: Robust URL parsing with query parameter support
-
-### Usage Examples
-```typescript
-import { generateProductLink, shareProductLink } from './src/utils/linking';
-
-// Generate a product link
-const productLink = generateProductLink('123');
-// Web: '/product/123'
-// Native: 'myshoplite://product/123'
-
-// Share a product
-await shareProductLink('123', 'iPhone 15');
-// Copies link to clipboard (web) or opens share sheet (native)
+src/
+├── components/              # Reusable UI components
+├── hooks/                   # Custom React hooks
+├── navigation/              # Navigation configuration
+├── screens/                 # Screen components
+├── services/                # API services
+├── store/                   # Redux store and slices
+├── types/                   # TypeScript definitions
+└── utils/                   # Utility functions
 ```
-
-## 🌐 Offline Support
-
-### Caching Strategy
-- **API responses** cached for 5 minutes
-- **Product images** cached locally
-- **User preferences** persisted in AsyncStorage
-- **Cart and favorites** synced to local storage
-
-### Offline Indicators
-- **Network status** monitoring
-- **Last sync time** display
-- **Offline mode** indicators
-- **Graceful degradation** when offline
-
-## 🛡️ Error Handling
-
-### Error Types
-- **Network errors**: Connection issues, timeouts
-- **API errors**: Server errors, invalid responses
-- **Storage errors**: AsyncStorage failures
-- **Validation errors**: Invalid data formats
-
-### Error Recovery
-- **Automatic retries** with exponential backoff
-- **Fallback data** when API fails
-- **User-friendly messages** for all error types
-- **Error boundaries** to prevent app crashes
-
-## 📱 Platform Support
-
-### Mobile (iOS/Android)
-- **Native performance** with React Native
-- **Platform-specific** UI adaptations
-- **Gesture support** for pull-to-refresh
-- **Safe area** handling for notched devices
-
-### Web
-- **Responsive design** for desktop and tablet
-- **Touch and mouse** interactions
-- **Keyboard navigation** support
-- **Progressive Web App** capabilities
-
-## 🔧 Development
-
-### Code Quality
-- **ESLint** configuration with TypeScript rules
-- **Prettier** for consistent code formatting
-- **TypeScript** strict mode enabled
-- **JSDoc** documentation for all public APIs
-
-### Git Workflow
-- **Feature branches** for new development
-- **Pull requests** for code review
-- **Automated testing** on all commits
-- **Conventional commits** for changelog generation
-
-## 📈 Future Enhancements
-
-### Planned Features
-- **User authentication** and profiles
-- **Order history** and tracking
-- **Push notifications** for updates
-- **Payment integration** with Stripe/PayPal
-- **Product reviews** and ratings
-- **Wishlist sharing** functionality
-- **Dark mode** theme support
-- **Internationalization** (i18n) support
-
-### Technical Improvements
-- **GraphQL** API integration
-- **Real-time updates** with WebSockets
-- **Advanced caching** with React Query
-- **Micro-frontend** architecture
-- **Performance monitoring** with Flipper
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
-
-### Development Setup
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
@@ -356,22 +264,9 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 5. Ensure all tests pass
 6. Submit a pull request
 
-### Code Standards
-- Follow the existing code style
-- Add JSDoc comments for new functions
-- Write tests for new features
-- Update documentation as needed
-
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Expo** team for the amazing development platform
-- **React Native** community for continuous improvements
-- **Redux Toolkit** team for simplified state management
-- **Testing Library** team for excellent testing utilities
+This project is licensed under the MIT License.
 
 ---
 
